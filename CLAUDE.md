@@ -43,6 +43,7 @@ A second file, `data/compliance.csv`, tracks per-BRV compliance and maintenance 
 Columns:
 - brv_reg_no
 - capacity_litres
+- compartments
 - insurer
 - insurance_expiry
 - npa_permit_expiry
@@ -95,9 +96,11 @@ Reasoning: dispatch and ops staff at a haulage company update trip and complianc
 
 This is a starting point, not a permanent ceiling. If the client later gets a telematics system on the trucks (GPS, fuel sensors) or an ERP with trip data, replace the Sheets read with an API integration. The component layer (KPI cards, tables, charts) stays the same either way, since it only depends on the data shape defined in the Data model section above, not on where the data comes from.
 
-Two Google Sheets, one per data model above: a Trip Log sheet and a Compliance & Maintenance sheet. Keep them as separate sheets/tabs in one workbook, matching the two CSVs in this repo.
+Two Google Sheets, one per data model above: a Trip Log sheet and a Compliance & Maintenance sheet. The original plan was two tabs in one workbook; in practice they're two separate Sheets files ("BRV Trip Log (Live)" and "BRV Compliance & Maintenance (Live)") because the available tooling for provisioning them couldn't add a second tab to one spreadsheet. Functionally equivalent — the app just reads two CSV endpoints either way. IDs are configured via `VITE_TRIPS_SHEET_ID` / `VITE_COMPLIANCE_SHEET_ID` in `.env.local` (see `.env.example`).
 
-Access control: the client's ops team edits the Google Sheet directly with their Google accounts. The web app only needs read access. Confirm with the client whether the dashboard itself needs a login, or whether it sits on a private link.
+Both Sheets must be shared as "Anyone with the link – Viewer" (File > Share) for the app's published-CSV read to work without OAuth. Without that, or without the env vars set, the app falls back to the bundled `data/*.csv` files automatically and shows a "Sample data" badge in the nav bar.
+
+Access control: confirmed with the client — private link only, no login. Relies on an unguessable/shared dashboard URL plus the Sheets' own read-only sharing settings.
 
 ## Design
 
@@ -148,6 +151,7 @@ brv-dashboard/
 
 - Real name of the client company, depots used, and retail destinations, to replace the illustrative data
 - Real insurer, workshop names, and actual expiry dates for insurance, NPA permit, and calibration certificates, per truck
-- Whether the dashboard needs a login, or sits on a private link
 - Hosting preference (client's own domain, or a subdomain)
 - Whether the client wants email or SMS alerts for expired or soon-to-expire documents, on top of the dashboard banner
+
+Resolved: no login required, dashboard sits on a private link (confirmed with the client).

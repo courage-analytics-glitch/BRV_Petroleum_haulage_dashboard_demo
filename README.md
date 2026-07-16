@@ -18,10 +18,12 @@ See `CLAUDE.md` for the full data model, screen specs, and build plan.
 
 The app reads two data sources, both with the same shape whether local or live:
 
-- `data/trips.csv` (or a Trip Log Google Sheet tab)
-- `data/compliance.csv` (or a Compliance & Maintenance Google Sheet tab)
+- `data/trips.csv` (or the "BRV Trip Log (Live)" Google Sheet)
+- `data/compliance.csv` (or the "BRV Compliance & Maintenance (Live)" Google Sheet)
 
 Current data is illustrative, generated for the phase 1 workbook. Replace it with the client's real trip and compliance records before go-live.
+
+Live mode needs both Sheets shared as "Anyone with the link – Viewer" and their IDs set in `.env.local` (copy `.env.example`). Without that, the app falls back to the bundled CSVs automatically and shows a "Sample data" badge in the nav bar. See CLAUDE.md's "Live data source" section for details.
 
 ## Stack
 
